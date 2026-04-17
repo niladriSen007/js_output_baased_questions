@@ -144,10 +144,10 @@ console.log("hello" / 1) // NaN because of coercion, the string "hello" cannot b
 
 
 console.log("---------------------------Symbol (Edge Case)--------------------------------")
-console.log(Symbol() + 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError.
+/* console.log(Symbol() + 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError.
 console.log(Symbol() - 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError.
 console.log(Symbol() * 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError.
-console.log(Symbol() / 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError.
+console.log(Symbol() / 1) // TypeError because of coercion, Symbol cannot be converted to a string or a number, so it throws a TypeError. */
 
 
 console.log("---------------------Rapid Fire--------------------------------")
@@ -157,3 +157,19 @@ console.log(undefined + "abc") // "undefinedabc" because of coercion, the undefi
 console.log(false + "abc") // "falseabc" because of coercion, the boolean false is converted to the string "false" and then concatenated with "abc".
 
 
+console.log("---------------------Miscellaneous------------------------------")
+console.log(1 + null) // 1 because of coercion, the null value is converted to 0 and then added to 1 which gives 1.
+console.log(1 + undefined) // NaN because of coercion, the undefined value is converted to NaN and then added to 1 which gives NaN.
+console.log(1 + true) // 2 because of coercion, the boolean true is converted to 1 and then added to 1 which gives 2.
+console.log(1 + false) // 1 because of coercion, the boolean false is converted to 0 and then added to 1 which gives 1.
+
+let obj1 = {
+    a : 10,
+    valueOf(){
+        return this.a; // by default the valueOf method of an object returns the object itself, but in this case we are overriding it to return the value of the property a which is 10. So when we try to add obj1 to a number, JavaScript calls the valueOf method to get the primitive value and performs the addition.
+    },
+    toString(){
+        return this.a + 20; // by default the toString method of an object returns "[object Object]", but in this case we are overriding it to return the value of the property a plus 20 which is 30. So when we try to add obj1 to a number, JavaScript will first try to call the valueOf method to get the primitive value. If the valueOf method returns a primitive value, it will use that value for the addition. If the valueOf method does not return a primitive value, it will then call the toString method to get the primitive value for the addition. In this case, since the valueOf method returns a primitive value (10), it is used for the addition, resulting in 11 when we add it to 1.
+    }
+}
+console.log(1 + obj1) // 11 because of coercion, the object has a valueOf method that returns 10, so when we try to add it to 1, JavaScript calls the valueOf method to get the primitive value and performs the addition. The toString method is not used in this case because the valueOf method returns a primitive value.

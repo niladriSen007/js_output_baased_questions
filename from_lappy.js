@@ -1,4 +1,4 @@
-et obj1 = {}
+let obj1 = {}
 console.log(10 + obj1) // 10[object Object]
 
 let obj2 = { a: 8 }
